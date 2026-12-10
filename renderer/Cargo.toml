@@ -1,0 +1,8 @@
+[package]
+name = "render-site"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+topcoat = { version = "0.12.1", default-features = false, features = ["view"] }
+tokio = { version = "1", features = ["macros", "rt"] }
