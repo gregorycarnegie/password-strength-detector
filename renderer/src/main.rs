@@ -22,74 +22,49 @@ async fn main() -> Result<(), std::io::Error> {
             </head>
             <body>
                 <main class="shell">
-                    <header class="site-header">
-                        <a href="./" class="brand"><span class="brand-icon" aria-hidden="true">"*"</span>"Passphrase Lab"</a>
-                        <nav aria-label="Password tools">
-                            <a href="#generator-title">"Generate"</a>
-                            <a href="#checker-title">"Check strength"</a>
-                        </nav>
+                    <header>
+                        <a class="brand" href="./"><span class="mark" aria-hidden="true">"✳"</span>"Passphrase Lab"</a>
+                        <span id="privacy"><i></i>"Runs on your device"</span>
                     </header>
-                    <section class="hero" aria-labelledby="hero-title">
-                        <div class="hero-copy">
-                            <h1 id="hero-title">"Passwords worth " <em>"remembering."</em></h1>
-                            <p>"Generate a passphrase you can remember, or see how strong your password is."</p>
-                            <p class="privacy-note" id="privacy"><span aria-hidden="true"></span>"Runs locally in your browser"</p>
-                        </div>
-                        <div class="hero-art" aria-hidden="true">
-                            <div class="orbit orbit-outer"></div>
-                            <div class="orbit orbit-inner"></div>
-                            <span class="orbit-dot"></span>
-                            <span class="orbit-spark">"✦"</span>
-                            <div class="lock-body"><span></span></div>
-                        </div>
-                    </section>
-                    <div class="tools">
-                        <section class="panel generator" aria-labelledby="generator-title">
-                            <div class="panel-heading">
-                                <span class="panel-icon sparkle-icon" aria-hidden="true">"✦"</span>
-                                <div>
-                                    <h2 id="generator-title">"Generate a passphrase"</h2>
-                                    <p>"Build a password from familiar, randomly chosen words."</p>
+                    <div class="workspace">
+                        <nav aria-label="Tools">
+                            <a href="#generator-title" id="generator-title" aria-current="page">"Generator"</a>
+                            <a href="#checker-title" id="checker-title">"Strength checker"</a>
+                        </nav>
+                        <section id="generator" aria-labelledby="generator-title">
+                            <div class="result">
+                                <div class="meta">
+                                    <label for="passphrase">"Your passphrase"</label>
+                                    <span id="length"></span>
                                 </div>
-                            </div>
-                            <div class="generator-options">
-                                <div class="word-option">
-                                    <label for="word-count">"Words"</label>
-                                    <select id="word-count">
-                                        <option value="3">"3"</option>
-                                        <option value="4">"4"</option>
-                                        <option value="5">"5"</option>
-                                        <option value="6" selected="">"6"</option>
-                                        <option value="7">"7"</option>
-                                        <option value="8">"8"</option>
-                                        <option value="9">"9"</option>
-                                        <option value="10">"10"</option>
-                                        <option value="11">"11"</option>
-                                    </select>
+                                <output id="passphrase" aria-live="off"></output>
+                                <div class="actions">
+                                    <button id="copy" type="button" disabled=""><i aria-hidden="true"></i>"Copy"</button>
+                                    <button id="generate" type="button" disabled=""><span aria-hidden="true">"↻"</span>"Regenerate"</button>
+                                    <button id="check" type="button" disabled="">"Check strength →"</button>
                                 </div>
-                                <label class="symbol-option">
-                                    "Use special characters"
-                                    <input type="checkbox" id="symbols">
-                                </label>
+                                <p id="generator-status" role="status"></p>
                             </div>
-                            <p class="privacy">"Use six or more words for an account password. Special characters replace the underscores between words."</p>
-                            <label for="passphrase">"Generated passphrase"</label>
-                            <textarea id="passphrase" rows="2" readonly="" spellcheck="false" placeholder="Generate to get a passphrase"></textarea>
-                            <div class="generator-actions">
-                                <button id="generate" type="button" disabled="">"Generate passphrase"</button>
-                                <button id="copy" type="button" disabled="">"Copy"</button>
-                                <button id="check" type="button" disabled="">"Check strength"</button>
+                            <div class="settings">
+                                <div class="count">
+                                    <label for="word-count">"Word count"</label>
+                                    <output id="count" for="word-count">"6"</output>
+                                </div>
+                                <div class="slider">
+                                    <span>"3"</span>
+                                    <input type="range" min="3" max="11" value="6" id="word-count">
+                                    <span>"11"</span>
+                                </div>
+                                <p id="short" hidden="">"For an account password, use at least six words."</p>
+                                <div class="options">
+                                    <label><span class="sample">"Aa"</span>"Capitals"<input type="checkbox" id="capitals" checked=""></label>
+                                    <label><span class="sample">"09"</span>"Numbers"<input type="checkbox" id="numbers" checked=""></label>
+                                    <label><span class="sample">"#!"</span>"Symbols"<input type="checkbox" id="symbols" aria-describedby="hint"></label>
+                                </div>
+                                <p id="hint">"Words are separated by underscores. Turn on symbols for random separators."</p>
                             </div>
-                            <p class="privacy" id="generator-status" role="status"></p>
                         </section>
-                        <section class="panel checker" aria-labelledby="checker-title">
-                            <div class="panel-heading">
-                                <span class="panel-icon chart-icon" aria-hidden="true"><i></i><i></i><i></i></span>
-                                <div>
-                                    <h2 id="checker-title">"Check strength"</h2>
-                                    <p>"See how well a password holds up against guessing."</p>
-                                </div>
-                            </div>
+                        <section id="checker" aria-labelledby="checker-title" hidden="">
                             <label for="password">"Password"</label>
                             <div class="field">
                                 <input id="password" type="password" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="Enter a password" aria-describedby="privacy" disabled="">
@@ -118,9 +93,10 @@ async fn main() -> Result<(), std::io::Error> {
                                     <ul id="suggestions" hidden=""></ul>
                                 </div>
                             </div>
-                            <noscript><p>"Enable JavaScript to run the checker."</p></noscript>
+
                         </section>
                     </div>
+                    <noscript>"Enable JavaScript to generate and check passwords."</noscript>
                     <footer>
                         "Powered by "
                         <a href="https://github.com/shssoichiro/zxcvbn-rs">"zxcvbn-rs"</a>

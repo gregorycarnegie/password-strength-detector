@@ -165,8 +165,16 @@ function randomIndex(size) {
     return randomValue[0] % size;
 }
 
-export function generatePassphrase(wordCount, useSymbols) {
+export function generatePassphrase(wordCount, useSymbols, useNumbers = false, useCapitals = false) {
     const chosen = Array.from({ length: wordCount }, () => words[randomIndex(words.length)]);
+    if (useCapitals) {
+        const index = randomIndex(wordCount);
+        const word = chosen[index];
+        chosen[index] = word[0].toUpperCase() + word.slice(1);
+    }
+    if (useNumbers) {
+        chosen[randomIndex(wordCount)] += String(randomIndex(100)).padStart(2, "0");
+    }
     return chosen.reduce((phrase, word) => {
         const separator = useSymbols ? symbols[randomIndex(symbols.length)] : "_";
         return phrase + separator + word;

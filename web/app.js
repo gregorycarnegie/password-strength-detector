@@ -59,28 +59,58 @@ toggle.addEventListener("click", () => {
     toggle.textContent = show ? "Hide" : "Show";
 });
 
-generate.disabled = false;
-generate.addEventListener("click", () => {
-    const wordCount = Number(byId("word-count").value);
-    passphrase.value = generatePassphrase(wordCount, byId("symbols").checked);
+const wordCount = byId("word-count");
+const symbols = byId("symbols");
+
+function showTool() {
+    const checking = location.hash === "#checker-title";
+    byId("checker").hidden = !checking;
+    byId("generator").hidden = checking;
+    byId("checker-title").setAttribute("aria-current", checking ? "page" : "false");
+    byId("generator-title").setAttribute("aria-current", checking ? "false" : "page");
+}
+
+window.addEventListener("hashchange", showTool);
+showTool();
+
+function regenerate() {
+    const count = wordCount.valueAsNumber;
+    byId("count").value = count;
+    byId("short").hidden = count >= 6;
+    byId("hint").textContent = symbols.checked
+        ? "Random symbols separate the words."
+        : "Underscores separate the words. Turn on symbols for random separators.";
+    const phrase = generatePassphrase(count, symbols.checked, byId("numbers").checked, byId("capitals").checked);
+    // Let narrow screens wrap between words without inserting clipboard whitespace.
+    passphrase.replaceChildren();
+    for (const part of phrase.split(/(?<=[^a-zA-Z0-9])/)) {
+        passphrase.append(part, document.createElement("wbr"));
+    }
+    byId("length").textContent = passphrase.textContent.length + " characters";
     copy.disabled = false;
     check.disabled = password.disabled;
-    generatorStatus.textContent = "Passphrase generated.";
-});
+    generatorStatus.textContent = "";
+}
+
+generate.disabled = false;
+generate.addEventListener("click", regenerate);
+byId("generator").addEventListener("input", regenerate);
+regenerate();
 
 copy.addEventListener("click", async () => {
     try {
-        await navigator.clipboard.writeText(passphrase.value);
+        await navigator.clipboard.writeText(passphrase.textContent);
         generatorStatus.textContent = "Copied to clipboard.";
     } catch {
-        passphrase.focus();
-        passphrase.select();
+        window.getSelection().selectAllChildren(passphrase);
         generatorStatus.textContent = "Passphrase selected. Use your device’s copy command.";
     }
 });
 
 check.addEventListener("click", () => {
-    password.value = passphrase.value;
+    location.hash = "checker-title";
+    showTool();
+    password.value = passphrase.textContent;
     password.dispatchEvent(new Event("input"));
     password.focus();
 });
@@ -90,7 +120,7 @@ try {
     await init();
     password.disabled = false;
     toggle.disabled = false;
-    check.disabled = !passphrase.value;
+    check.disabled = !passphrase.textContent;
     password.addEventListener("input", () => update(assess));
     update(assess);
 } catch {
