@@ -48,3 +48,36 @@ dd { margin: .4rem 0 0; font-weight: 650; overflow-wrap: anywhere; }
 .feedback ul { padding-left: 1.25rem; }
 footer { margin-top: 1.5rem; }
 a { color: var(--accent); }
+
+.generator { margin-top: 1.25rem; }
+.generator h2 { margin: 0; font-size: 1.375rem; }
+.generator .intro { margin-top: .5rem; }
+.generator-options, .generator-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .55rem 1rem;
+}
+.generator-options select { margin-left: .45rem; }
+.symbol-option { display: inline-flex; gap: .45rem; align-items: center; }
+.symbol-option input { flex: none; accent-color: var(--accent); }
+.generator select, .generator textarea {
+    background: #10151e;
+    color: inherit;
+    border: 1px solid #526079;
+    border-radius: .6rem;
+    font: inherit;
+    padding: .55rem .7rem;
+}
+.generator textarea {
+    display: block;
+    width: 100%;
+    margin: .55rem 0 .8rem;
+    resize: vertical;
+    overflow-wrap: anywhere;
+    font-family: ui-monospace, monospace;
+}
+#generate { background: var(--accent); color: #10151e; font-weight: 650; }
+#generate:hover:not(:disabled) { background: #c4f8df; }
+.generator button:disabled { opacity: .55; }
+#generator-status { min-height: 1.5em; margin-bottom: 0; }

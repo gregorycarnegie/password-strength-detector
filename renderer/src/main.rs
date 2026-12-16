@@ -14,7 +14,7 @@ async fn main() -> Result<(), std::io::Error> {
             <head>
                 <meta charset="utf-8">
                 <meta name="viewport" content="width=device-width, initial-scale=1">
-                <meta name="description" content="Estimate password strength privately with zxcvbn.">
+                <meta name="description" content="Generate memorable passphrases and check password strength on your device.">
                 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
                 <title>"Password Strength Checker"</title>
                 <link rel="stylesheet" href="./style.css">
@@ -55,6 +55,36 @@ async fn main() -> Result<(), std::io::Error> {
                             </div>
                         </div>
                         <noscript><p>"Enable JavaScript to run the checker."</p></noscript>
+                    </section>
+                    <section class="panel generator" aria-labelledby="generator-title">
+                        <h2 id="generator-title">"Generate a passphrase"</h2>
+                        <p class="intro">"Get a password made from randomly selected everyday words."</p>
+                        <div class="generator-options">
+                            <div>
+                                <label for="word-count">"Words"</label>
+                                <select id="word-count">
+                                    <option value="3">"3"</option>
+                                    <option value="4">"4"</option>
+                                    <option value="5">"5"</option>
+                                    <option value="6" selected="">"6"</option>
+                                    <option value="7">"7"</option>
+                                    <option value="8">"8"</option>
+                                </select>
+                            </div>
+                            <label class="symbol-option">
+                                <input type="checkbox" id="symbols">
+                                "Use special characters"
+                            </label>
+                        </div>
+                        <p class="privacy">"Use six or more words for an account password. Special characters replace the underscores between words."</p>
+                        <label for="passphrase">"Generated passphrase"</label>
+                        <textarea id="passphrase" rows="2" readonly="" spellcheck="false" placeholder="Your passphrase will appear here"></textarea>
+                        <div class="generator-actions">
+                            <button id="generate" type="button" disabled="">"Generate"</button>
+                            <button id="copy" type="button" disabled="">"Copy"</button>
+                            <button id="check" type="button" disabled="">"Check strength"</button>
+                        </div>
+                        <p class="privacy" id="generator-status" role="status"></p>
                     </section>
                     <footer>
                         "Powered by "

@@ -1,3 +1,5 @@
+import { generatePassphrase } from "./passphrase.js";
+
 const byId = (id) => document.getElementById(id);
 const password = byId("password");
 const toggle = byId("toggle");
@@ -8,6 +10,11 @@ const limit = byId("limit");
 const feedback = byId("feedback");
 const warning = byId("warning");
 const suggestions = byId("suggestions");
+const generate = byId("generate");
+const copy = byId("copy");
+const check = byId("check");
+const passphrase = byId("passphrase");
+const generatorStatus = byId("generator-status");
 const labels = ["Very weak", "Weak", "Fair", "Strong", "Very strong"];
 const numberFormat = new Intl.NumberFormat();
 
@@ -52,11 +59,38 @@ toggle.addEventListener("click", () => {
     toggle.textContent = show ? "Hide" : "Show";
 });
 
+generate.disabled = false;
+generate.addEventListener("click", () => {
+    const wordCount = Number(byId("word-count").value);
+    passphrase.value = generatePassphrase(wordCount, byId("symbols").checked);
+    copy.disabled = false;
+    check.disabled = password.disabled;
+    generatorStatus.textContent = "Passphrase generated.";
+});
+
+copy.addEventListener("click", async () => {
+    try {
+        await navigator.clipboard.writeText(passphrase.value);
+        generatorStatus.textContent = "Copied to clipboard.";
+    } catch {
+        passphrase.focus();
+        passphrase.select();
+        generatorStatus.textContent = "Passphrase selected. Use your device’s copy command.";
+    }
+});
+
+check.addEventListener("click", () => {
+    password.value = passphrase.value;
+    password.dispatchEvent(new Event("input"));
+    password.focus();
+});
+
 try {
     const { default: init, assess } = await import("./pkg/password_score.js");
     await init();
     password.disabled = false;
     toggle.disabled = false;
+    check.disabled = !passphrase.value;
     password.addEventListener("input", () => update(assess));
     update(assess);
 } catch {
