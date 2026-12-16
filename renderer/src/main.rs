@@ -15,8 +15,9 @@ async fn main() -> Result<(), std::io::Error> {
                 <meta charset="utf-8">
                 <meta name="viewport" content="width=device-width, initial-scale=1">
                 <meta name="description" content="Generate memorable passphrases and check password strength on your device.">
-                <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+                <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
                 <title>"Passphrase Lab · Password Generator & Strength Checker"</title>
+                <link rel="icon" type="image/svg+xml" href="./favicon.svg">
                 <link rel="stylesheet" href="./style.css">
                 <script type="module" src="./app.js"></script>
             </head>
