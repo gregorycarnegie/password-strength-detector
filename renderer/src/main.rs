@@ -69,6 +69,9 @@ async fn main() -> Result<(), std::io::Error> {
                                     <option value="6" selected="">"6"</option>
                                     <option value="7">"7"</option>
                                     <option value="8">"8"</option>
+                                    <option value="9">"9"</option>
+                                    <option value="10">"10"</option>
+                                    <option value="11">"11"</option>
                                 </select>
                             </div>
                             <label class="symbol-option">

@@ -1,29 +1,155 @@
+/*
+ * Adapted from the BIP-39 English word list, with less familiar entries removed.
+ * https://github.com/bitcoin/bips/blob/master/bip-0039/english.txt
+ *
+ * Copyright (c) 2013 Marek Palatinus, Pavol Rusnak, Aaron Voisine, and Sean Bowe
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
+
 const words = `
-acorn actor alarm album almond anchor angel ankle ant apple apron arch arrow ash atlas attic
-badge bagel baker balloon bamboo banana barn barrel basket bath beach bean bear beard bee bell belt bench berry bike bird biscuit blade blanket block bloom boat bone book boot bowl box branch bread brick bridge broom brush bubble bucket buckle bunny burger bus bush butter button
-cabin cable cactus cake camel camera camp candle candy canoe canvas canyon cape captain carrot cart castle cat cave cedar cello chain chair chalk cheese cherry chest chicken chili chip circle city clam clay cliff clock cloud clover coat cocoa coconut comet compass cookie coral corn couch crab crane creek crown crumb cube cup curtain
-daisy dance dart dawn deck deer desk dial diary dice dime diner dish dock dog doll dolphin dome donut door dove dragon dream dress drum duck dune dusk
-eagle earth egg elbow elephant elm engine eraser
-fairy falcon fan farm feather fence fern ferry fig film fin fire fish flag flame flash fleece flute foam fog fork fox frame frog frost fruit
-garden gate gecko gem ghost ginger giraffe glass globe glove goat gold goose grape grass gravel gravy grill guitar gum
-hammer hammock hamster harbor hat hawk hay heart hedge helmet herb hill hinge hippo hive honey hook horn horse hose house
-igloo ink island ivy
-jacket jam jar jazz jeep jelly jet jewel juice jungle
-kangaroo kayak kettle key keyboard king kite kitten kiwi knot koala
-ladder lake lamb lamp lantern leaf leash lemon lens leopard lime lion lizard llama loaf lock log lotus lynx
-map maple marble marker mask mast match maze melon mint mirror mitten mold monkey moon moose mop moss moth motor mouse mug mule mushroom
-napkin nest net noodle note nut
-oak oat ocean olive onion orange orchid otter oven owl
-paddle panda panther paper park parrot pasta patch peach pear pebble pen pencil penny pepper piano pickle pie pig pillow pine pirate pizza planet plate plum pocket pond pony pool porch potato pouch pretzel prize pumpkin puppet puppy purse puzzle
-queen quilt
-rabbit raccoon radio raft rail rain rainbow rake ranch raven reef ribbon rice ridge ring river road robin rocket rock roof rope rose rug ruler
-saddle sail salad salmon salt sand sandal scarf scooter seal seed shark sheep shell shelf ship shirt shoe shore shovel shrimp silver skate ski sky sled sleeve slug snail snake snow soap sock soda sofa soup sparrow spice spider spoon spring spruce squash squirrel stamp star steak steam stick stone stool storm straw string stump sugar sun swan sweater swing
-table taco tail tape tea tent thorn thread thunder ticket tiger tile toast tomato torch tower toy trail train tray tree trout truck tulip tuna tunnel turkey turtle twig
-umbrella uncle
-valley van vase velvet vest vine violin
-waffle wagon wall walnut wand watch wave whale wheat wheel whisk willow wind wing wolf wood worm wrench
-yak yarn yoga
-zebra zipper
+abandon ability able about above absent absorb abstract absurd abuse access accident account accuse
+achieve acid acoustic acquire across act action actor actress actual adapt add addict address adjust
+admit adult advance advice affair afford afraid again age agent agree ahead aim air airport aisle
+alarm album alcohol alert alien all alley allow almost alone alpha already also alter always amateur
+amazing among amount amused analyst anchor ancient anger angle angry animal ankle announce annual
+another answer antenna antique anxiety any apart apology appear apple approve april arch arctic area
+arena argue arm armed armor army around arrange arrest arrive arrow art artist artwork ask aspect
+assault asset assist assume asthma athlete atom attack attend attitude attract auction august aunt
+author auto autumn average avocado avoid awake aware away awesome awful awkward baby bachelor bacon
+badge bag balance balcony ball bamboo banana banner bar barely bargain barrel base basic basket
+battle beach bean beauty because become beef before begin behave behind believe below belt bench
+benefit best betray better between beyond bicycle bid bike bind biology bird birth bitter black
+blade blame blanket blast bleak bless blind blood blossom blouse blue blur blush board boat body
+boil bomb bone bonus book boost border boring borrow boss bottom bounce box boy bracket brain brand
+brass brave bread breeze brick bridge brief bright bring broccoli broken bronze broom brother brown
+brush bubble buddy budget buffalo build bulb bulk bullet bundle burden burger burst bus business
+busy butter buyer buzz cabbage cabin cable cactus cage cake call calm camera camp can canal cancel
+candy cannon canoe canvas canyon capable capital captain car carbon card cargo carpet carry cart
+case cash casino castle casual cat catalog catch category cattle caught cause caution cave ceiling
+celery cement census century cereal certain chair chalk champion change chaos chapter charge chase
+chat cheap check cheese chef cherry chest chicken chief child chimney choice choose chronic chuckle
+chunk cigar cinnamon circle citizen city civil claim clap clarify claw clay clean clerk clever click
+client cliff climb clinic clip clock clog close cloth cloud clown club cluster clutch coach coast
+coconut code coffee coil coin collect color column combine come comfort comic common company concert
+conduct confirm congress connect consider control convince cook cool copper copy coral core corn
+correct cost cotton couch country couple course cousin cover crack cradle craft crane crash crawl
+crazy cream credit creek crew cricket crime crisp critic crop cross crouch crowd crucial cruel
+cruise crumble crunch crush cry crystal cube culture cup cupboard curious current curtain curve
+cushion custom cute cycle dad damage damp dance danger daring dash daughter dawn day deal debate
+decade december decide decline decorate decrease deer defense define defy degree delay deliver
+demand denial dentist deny depart depend deposit depth describe desert design desk despair destroy
+detail detect develop device diagram dial diamond diary dice diesel diet differ digital dignity
+dilemma dinner dinosaur direct dirt disagree discover disease dish dismiss disorder display distance
+divide divorce dizzy doctor document dog doll dolphin domain donate donkey donor door dose double
+dove draft dragon drama draw dream dress drift drill drink drip drive drop drum dry duck dumb dune
+during dust dutch duty dynamic eager eagle early earn earth easily east easy echo economy edge edit
+educate effort egg eight either elbow elder electric elegant element elephant elevator elite else
+embark embrace emerge emotion employ empower empty enable end endless enemy energy enforce engage
+engine enhance enjoy enlist enough enroll ensure enter entire entry envelope episode equal equip era
+erase erosion error erupt escape essay essence estate eternal ethics evidence evil evolve exact
+example excess exchange excite exclude excuse execute exercise exhaust exhibit exist exit expand
+expect expire explain expose express extend extra eye eyebrow fabric face fade faint faith fall
+false fame family famous fan fancy fantasy farm fashion fat fatal father fatigue fault favorite
+feature february federal fee feed feel female fence festival fetch fever few fiber fiction field
+figure file film filter final find fine finger finish fire firm first fish fit fitness fix flag
+flame flash flat flavor flight flip float flock floor flower fluid flush fly foam focus fog foil
+fold follow food foot force forest forget fork fortune forum forward fossil foster found fox fragile
+frame frequent fresh friend frog front frost frown frozen fruit fuel fun funny fury future gadget
+gain galaxy gallery game gap garage garbage garden garlic garment gas gasp gate gather gaze general
+genius gentle genuine gesture ghost giant gift giggle ginger giraffe girl give glad glance glass
+glide glimpse globe gloom glory glove glow glue goat goddess gold good goose gorilla gossip gown
+grab grace grain grant grape grass gravity great green grid grief grocery group grow guard guess
+guide guilt guitar gun gym habit hair half hammer hamster hand happy harbor hard harsh harvest hat
+have hawk hazard head health heart heavy hedgehog height hello helmet help hen hero hidden high hill
+hint hip hire history hobby hockey hold hole holiday hollow home honey hood hope horn horror horse
+hospital host hotel hour hover hub huge human humble humor hundred hungry hunt hurry hurt husband
+hybrid ice icon idea identify ignore ill illegal illness image imitate immense immune impact improve
+impulse inch include income increase index indicate indoor industry infant inform inhale inherit
+initial inject injury inmate inner innocent input insane insect inside inspire install interest into
+invest invite involve iron island isolate issue item jacket jaguar jar jazz jealous jeans jelly
+jewel job join joke journey joy judge juice jump jungle junior junk just kangaroo keep ketchup key
+kick kid kidney kind kingdom kiss kit kitchen kite kitten kiwi knee knife knock know lab label labor
+ladder lady lake lamp language laptop large later latin laugh laundry lava law lawn lawsuit layer
+lazy leader leaf learn leave lecture left leg legal legend leisure lemon lend length lens leopard
+lesson letter level liar liberty library license life lift light like limb limit link lion liquid
+list little live lizard load loan lobster local lock logic lonely long loop lottery loud lounge love
+loyal lucky luggage lunch luxury lyrics machine mad magic magnet maid mail main major make mammal
+man manage mango mansion manual maple marble march margin marine market marriage mask mass master
+match material math matrix matter maximum maze meadow mean measure meat mechanic medal media melody
+melt member memory mention menu mercy merge merry message metal method middle midnight milk million
+mind minimum minor minute miracle mirror misery miss mistake mix mixed mixture mobile model modify
+mom moment monitor monkey monster month moon moral more morning mosquito mother motion motor
+mountain mouse move movie much muffin multiply muscle museum mushroom music must myself mystery myth
+name napkin narrow nasty nation nature near neck need negative neglect neither nephew nerve nest net
+network neutral never news next nice night noise nominee noodle normal north nose note nothing
+notice novel now nuclear number nurse nut oak obey object observe obtain obvious occur ocean october
+odor off offer office often oil okay old olive olympic once one onion online only open opera opinion
+oppose option orange orbit orchard order ordinary organ original orphan ostrich other outdoor outer
+output outside oval oven over own owner oxygen oyster paddle page pair palace palm panda panel panic
+panther paper parade parent park parrot party pass patch path patient patrol pattern pause pave
+payment peace peanut pear pen penalty pencil people pepper perfect permit person pet phone photo
+phrase physical piano picnic picture piece pig pigeon pill pilot pink pioneer pipe pistol pitch
+pizza place planet plastic plate play please pluck plug poem poet point pole police pond pony pool
+popular portion position possible post potato pottery poverty powder power practice praise predict
+prefer prepare present pretty prevent price pride primary print priority prison private prize
+problem process produce profit program project promote proof property protect proud provide public
+pudding pull pulse pumpkin punch pupil puppy purchase purpose purse push put puzzle pyramid quality
+quarter question quick quit quiz quote rabbit raccoon race rack radar radio rail rain raise rally
+ramp ranch random range rapid rare rate rather raven raw razor ready real reason rebuild recall
+receive recipe record recycle reduce reflect refuse region regret regular reject relax release
+relief rely remain remember remind remove renew rent reopen repair repeat replace report require
+rescue resist resource response result retire return reunion reveal review reward rhythm rib ribbon
+rice rich ride ridge rifle right ring ripple risk rival river road roast robot rocket romance roof
+rookie room rose rotate rough round route royal rubber rude rug rule run runway sad saddle sadness
+safe sail salad salmon salon salt same sample sand satisfy sauce sausage save say scale scan scare
+scatter scene school science scissors scorpion scout scrap screen script scrub sea search season
+seat second secret section security seed seek segment select sell seminar senior sense sentence
+series service session settle setup seven shadow shallow share shed shell shield shift shine ship
+shiver shock shoe shoot shop short shoulder shove shrimp shrug shuffle shy sibling sick side sight
+sign silent silk silly silver similar simple since sing siren sister six size skate sketch ski skill
+skin skirt skull slab slam sleep slender slice slide slight slim slogan slot slow small smart smile
+smoke smooth snack snake snap sniff snow soap soccer social sock soda soft solar soldier solid
+solution solve someone song soon sorry sort soul sound soup source south space spare speak special
+speed spell spend spice spider spike spin spirit split spoil sponsor spoon sport spot spray spread
+spring spy square squeeze squirrel stable stadium staff stage stairs stamp stand start state stay
+steak steel stem step stereo stick still sting stock stomach stone stool story stove strategy street
+strike strong struggle student stuff stumble style subject submit subway success such sudden suffer
+sugar suggest suit summer sun sunny sunset super supply sure surface surge surprise surround survey
+suspect swallow swamp swap swear sweet swim swing switch sword symbol symptom syrup system table
+tackle tag tail talent talk tank tape target task taste tattoo taxi teach team tell ten tennis tent
+term test text thank that theme then theory there they thing this thought three thrive throw thumb
+thunder ticket tide tiger tilt timber time tiny tip tired tissue title toast tobacco today toddler
+toe together toilet token tomato tomorrow tone tongue tonight tool tooth top topic torch tornado
+toss total tourist toward tower town toy track trade traffic tragic train transfer trap trash travel
+tray treat tree trend trial tribe trick trigger trim trip trophy trouble truck true truly trumpet
+trust truth try tube tumble tuna tunnel turkey turn turtle twelve twenty twice twin twist two type
+typical ugly umbrella unable unaware uncle uncover under undo unfair unfold unhappy uniform unique
+unit universe unknown unlock until unusual unveil update upgrade upon upper upset urban urge usage
+use used useful useless usual utility vacuum valid valley van vanish various vast vehicle velvet
+vendor venture verify version very veteran vibrant vicious victory video view village vintage violin
+virtual virus visa visit visual vital voice volcano volume vote wagon wait walk wall walnut want
+warfare warm warrior wash waste water wave way wealth weapon wear weather web wedding weekend weird
+welcome west wet whale what wheat wheel when where whip whisper wide wife wild will win window wine
+wing wink winner winter wire wisdom wise wish witness wolf woman wonder wood wool word work world
+worry worth wrap wreck wrestle wrist write wrong yard year yellow you young youth zebra zero zone
+zoo
 `.trim().split(/\s+/);
 
 const symbols = "!@#$%&*+-=?";
